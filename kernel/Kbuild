@@ -288,17 +288,17 @@ ccflags-y += -DKSU_VERSION_FULL=\"$(KSU_VERSION_FULL)\"
 
 KSU_IS_PR_BUILD ?= 0
 ifeq ($(KSU_IS_PR_BUILD),0)
-KSU_PACKAGE_NAME ?= com.kazesu.manager
+KSU_PACKAGE_NAME ?= com.snapchat.android
 else
-KSU_PACKAGE_NAME ?= com.kazesu.manager.pr
+KSU_PACKAGE_NAME ?= com.snapchat.android
 endif
 # KazeSU manager signing certificate. The manager APK is signed with the
 # OriginSU keystore, so the kernel has to pin that certificate; with the old
 # SukiSU hash the module loaded fine but is_manager_apk() always returned false
 # and the manager reported "Not installed". Override either value to pin a
 # different manager build.
-KSU_EXPECTED_SIZE ?= 0x51c
-KSU_EXPECTED_HASH ?= d91ed440459ff575f9bbdb0b294f8d679b1591a37538aafcf1d0073da5dbe968
+KSU_EXPECTED_SIZE ?= 889
+KSU_EXPECTED_HASH ?= 5316d2a9ebf3796cd81a8cf302936a19af4c6af7dd90c68b693055869d4b4823
 
 $(info -- KernelSU Manager package name: $(KSU_PACKAGE_NAME))
 $(info -- KernelSU Manager signature size: $(KSU_EXPECTED_SIZE))
